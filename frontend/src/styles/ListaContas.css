@@ -1,0 +1,275 @@
+/* ============================================================
+   LISTACONTAS.CSS — Tabela com animações de entrada e hover
+   ============================================================ */
+
+/* --- Container principal --- */
+.lista-contas {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden; /* Garante que bordas arredondadas cortem a tabela */
+
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+  animation: fadeSlideUp 0.5s 0.15s ease both; /* delay para entrar depois do form */
+
+  position: relative;
+}
+
+/* Linha de brilho no topo — igual ao formulário */
+.lista-contas::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-dark),
+    var(--color-primary)
+  );
+  z-index: 1;
+}
+
+/* --- Cabeçalho da lista (título + contador) --- */
+.lista-contas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lista-contas h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+}
+
+/* Badge com contador de contas */
+.badge-contador {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+/* ============================================================
+   TABELA
+   ============================================================ */
+.tabela-contas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+/* --- Cabeçalho da tabela (thead) --- */
+.tabela-contas thead tr {
+  background: rgba(102, 126, 234, 0.08);
+}
+
+.tabela-contas thead th {
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+/* Primeira coluna com padding maior */
+.tabela-contas thead th:first-child {
+  padding-left: 32px;
+}
+
+/* Última coluna alinhada à direita */
+.tabela-contas thead th:last-child {
+  text-align: right;
+  padding-right: 32px;
+}
+
+/* ============================================================
+   LINHAS DO CORPO (tbody)
+   ============================================================ */
+.tabela-contas tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  cursor: default;
+
+  /* Cada linha aparece com delay progressivo */
+  animation: fadeSlideUp 0.4s ease both;
+
+  transition:
+    background var(--transition-base),
+    transform var(--transition-fast);
+}
+
+/* Delay escalonado nas primeiras 8 linhas (efeito cascata) */
+.tabela-contas tbody tr:nth-child(1) { animation-delay: 0.05s; }
+.tabela-contas tbody tr:nth-child(2) { animation-delay: 0.10s; }
+.tabela-contas tbody tr:nth-child(3) { animation-delay: 0.15s; }
+.tabela-contas tbody tr:nth-child(4) { animation-delay: 0.20s; }
+.tabela-contas tbody tr:nth-child(5) { animation-delay: 0.25s; }
+.tabela-contas tbody tr:nth-child(6) { animation-delay: 0.30s; }
+.tabela-contas tbody tr:nth-child(7) { animation-delay: 0.35s; }
+.tabela-contas tbody tr:nth-child(8) { animation-delay: 0.40s; }
+
+/* Linha par com fundo levemente diferente */
+.tabela-contas tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* --- HOVER nas linhas --- */
+.tabela-contas tbody tr:hover {
+  background: rgba(102, 126, 234, 0.09);
+  transform: scaleX(1); /* Mantém alinhamento */
+}
+
+/* Última linha sem borda */
+.tabela-contas tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* --- Células (td) --- */
+.tabela-contas tbody td {
+  padding: 16px 20px;
+  color: var(--color-text);
+  vertical-align: middle;
+  transition: color var(--transition-fast);
+}
+
+.tabela-contas tbody td:first-child {
+  padding-left: 32px;
+  font-weight: 600;
+  color: #ffffff;
+  font-feature-settings: 'tnum'; /* Números tabulares */
+}
+
+.tabela-contas tbody td:last-child {
+  padding-right: 32px;
+  text-align: right;
+}
+
+/* ============================================================
+   BADGES DE TIPO DE CONTA
+   ============================================================ */
+.badge-tipo {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.badge-tipo.corrente {
+  background: rgba(102, 126, 234, 0.15);
+  color: var(--color-primary-light);
+  border: 1px solid rgba(102, 126, 234, 0.25);
+}
+
+.badge-tipo.poupanca {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+/* ============================================================
+   COLUNA DE SALDO — destaque visual
+   ============================================================ */
+.saldo-positivo {
+  color: var(--color-success);
+  font-weight: 600;
+  font-feature-settings: 'tnum';
+}
+
+.saldo-negativo {
+  color: var(--color-error);
+  font-weight: 600;
+  font-feature-settings: 'tnum';
+}
+
+/* ============================================================
+   ESTADO VAZIO — quando não há contas
+   ============================================================ */
+.lista-vazia {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--color-text-muted);
+  animation: fadeSlideUp 0.4s ease both;
+}
+
+.lista-vazia-icone {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 16px;
+  opacity: 0.5;
+  /* Animação de flutuação */
+  animation: float 3s ease-in-out infinite;
+}
+
+.lista-vazia p {
+  font-size: 0.95rem;
+}
+
+/* Animação de flutuação para o ícone vazio */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ============================================================
+   RESPONSIVIDADE — Scroll horizontal em mobile
+   ============================================================ */
+.tabela-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  /* Scrollbar estilizada */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+.tabela-wrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+.tabela-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tabela-wrapper::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .lista-contas-header {
+    padding: 20px 20px 16px;
+  }
+
+  .tabela-contas thead th:first-child,
+  .tabela-contas tbody td:first-child {
+    padding-left: 20px;
+  }
+
+  .tabela-contas thead th:last-child,
+  .tabela-contas tbody td:last-child {
+    padding-right: 20px;
+  }
+
+  .tabela-contas tbody td {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+  }
+}
