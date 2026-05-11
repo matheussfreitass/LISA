@@ -1,63 +1,38 @@
-version: '3.8'
-
 services:
   postgres:
-    image: postgres:15
-    container_name: postgres-banco
+    image: postgres:15-alpine
+    container_name: lisa-postgres
     environment:
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: admin123
-      POSTGRES_DB: sistema_bancario
+      POSTGRES_PASSWORD: admin1863
+      POSTGRES_DB: admin
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     networks:
-      - sistema-rede
+      - rede-lisa
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U admin"]
-      interval: 10s
+      interval: 5s
       timeout: 5s
       retries: 5
 
   pgadmin:
-    image: dpage/pgadmin4:latest
-    container_name: pgadmin
+    image: dpage/pgadmin4
+    container_name: lisa-pgadmin
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_EMAIL: admin@leopoldina.com
       PGADMIN_DEFAULT_PASSWORD: admin123
     ports:
       - "5050:80"
-    volumes:
-      - pgadmin_data:/var/lib/pgadmin
-    networks:
-      - sistema-rede
     depends_on:
-      postgres:
-        condition: service_healthy
-
-  backend:
-    build: ./backend
-    container_name: backend-node
-    ports:
-      - "5000:5000"
-    environment:
-      DB_USER: admin
-      DB_PASSWORD: admin123
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_NAME: sistema_bancario
+      - postgres
     networks:
-      - sistema-rede
-    depends_on:
-      postgres:
-        condition: service_healthy
+      - rede-lisa
 
 volumes:
   postgres_data:
-  pgadmin_data:
 
 networks:
-  sistema-rede:
-    driver: bridge
+  rede-lisa:
